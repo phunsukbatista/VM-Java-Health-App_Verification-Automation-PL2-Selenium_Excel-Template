@@ -14,153 +14,41 @@ import org.openqa.selenium.support.ui.Select;
 
 public class verification_page extends StartupPage {
 
-	public By getUsernameTextfieldLocator() {
-		return By.id(" ");
-	}
-
-	public By getUsernameTextboxLocator() {
-		return By.xpath("  ");
-	}
-
-	public By getPasswordTextboxLocator() {
-		return By.xpath("  ");
-	}
-
-	public By getSignInButtonLocator() {
-		return By.xpath("  ");
-	}
-
-	public By getVerificationLocator() {
-		return By.xpath(" ");
-	}
-
-	public By getHomepageLogoLocator() {
-		return By.cssSelector(" ");
-	}
-
 	public By getPageBarFixedLocator(String navBarName) {
 		return By.xpath("  ");
 	}
-
-	public By getInventoryPageBarFixedLocator(String navBarName) {
-		return By.xpath("  ");
-	}
-
+	
 	public By getSubNavTabLocator(String subNavName) {
-		return By.xpath("  ");
-	}
-
-	public By getButtonLocatorsBytext(String buttonName) {
-		return By.xpath("  ");
-	}
-
-	public By getAnchorTagLocatorByText(String anchorTagName) {
-		return By.xpath("   ");
-	}
-
-	public By searchBarId() {
-		return By.id("   ");
-	}
-
-	public By calendarFromDropdown() {
-		return By.xpath("    ");
-	}
-
-	public By calendarToDropdown() {
-		return By.xpath("          ");
-	}
-
-	public By getOkButtonLocator() {
 		return By.xpath(" ");
 	}
-
+	
 	public By getRadioButtonsLocator(String radioButtonName) {
 		return By.xpath("  ");
 	}
-
-	public By getStarIconLocator() {
-		return By.xpath("  ");
-	}
-
+	
 	public By favouriteOrStarIcon() {
 		return By.xpath("  ");
 	}
-
-	public By verifyRequisitionDropdown() {
+	public By getOkButtonLocator() {
 		return By.xpath("  ");
 	}
-
-	public By getReqStatus() {
-		return By.cssSelector("   ");
-	}
-
-	public By getInventoryLocator() {
-		return By.xpath("   ");
-	}
-
-	public By getLocatorById(String idName) {
-		return By.id(idName);
-	}
-
-	public By getInputFieldLocator(String inputFieldName) {
-		return By.cssSelector("  ");
-	}
-
-	public By getPopUpMessageText(String msgStatus, String messageText) {
-		return By.xpath("    ");
-	}
-
-	public By getPurchaseRequestStatus(String companyName, String status) {
-		return By.xpath("   ");
-	}
-
-	public By getPurchaseRequestViewButton(String status) {
-		return By.xpath("  ");
-	}
-
-	public By getVerificationRemarks() {
-		return By.cssSelector("  ");
-	}
-
-	public By getDateRangeButton() {
-		return By.cssSelector("  ");
-	}
-
-	public By getActualRequestedOnDates() {
-		return By.xpath("  ");
-	}
-
-	public By getRequisitionNumberLocatorsForAllRequisitions() {
-		return By.xpath("  ");
-	}
-
-	public By getRequisitionNumberLocatorFromTheReport() {
-		return By.xpath("  ");
-	}
-
-	public By getRequisitionStatusDropdownLocator() {
-		return By.xpath("  ");
-	}
-
-	public By getItemNameRequiredMsg() {
-		return By.xpath("  ");
-	}
-
-	public By getTotalRecordCount() {
-		return By.cssSelector("  ");
-	}
-
-	public By getResultCountLocator() {
-		return By.cssSelector("   ");
+	public By searchBarId() {
+		return By.id("  ");
 	}
 	
-	public By getFirstViewButton() {
-		return By.xpath("   ");
+	public By getButtonLocatorsBytext(String buttonName) {
+		return By.xpath("  ");
+	}
+	
+	public By getStarIconLocator() {
+		return By.xpath("  ");
 	}
 
 	public verification_page(WebDriver driver) {
 		super(driver);
 	}
+	
+	
 
 	/**
 	 * @Test1.1 about this method loginTohealthAppByGivenValidCredetial()
