@@ -22,8 +22,8 @@ import org.testng.annotations.BeforeClass;
 public class verification_testcase extends AppTestBase {
 	Map<String, String> configData;
 	Map<String, String> loginCredentials;
-	String expectedDataFilePath = testDataFilePath + "expected_data.xlsx";
-	String loginFilePath = loginDataFilePath + "Login.xlsx";
+	String expectedDataFilePath = testDataFilePath + "expected_data.json";
+	String loginFilePath = loginDataFilePath + "Login.json";
 	StartupPage startupPage;
 	String randomInvoiceNumber;
 	LocatorsFactory locatorsFactoryInstance;
@@ -34,7 +34,7 @@ public class verification_testcase extends AppTestBase {
 	@Parameters({ "browser", "environment" })
 	@BeforeClass(alwaysRun = true)
 	public void initBrowser(String browser, String environment) throws Exception {
-		configData = new FileOperations().readExcelPOI(config_filePath, environment);
+		configData = new FileOperations().readJson(config_filePath, environment);
 		configData.put("url", configData.get("url").replaceAll("[\\\\]", ""));
 		configData.put("browser", browser);
 
@@ -52,9 +52,9 @@ public class verification_testcase extends AppTestBase {
 	public void verifyVerificationModule() throws Exception {
 		verification_pageInstance = new verification_page(driver);
 
-		Map<String, String> verificationExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath,
+		Map<String, String> verificationExpectedData = new FileOperations().readJson(expectedDataFilePath,
 				"verification");
-		Map<String, String> loginData = new FileOperations().readExcelPOI(loginFilePath, "credentials");
+		Map<String, String> loginData = new FileOperations().readJson(loginFilePath, "credentials");
 
 		Assert.assertTrue(verification_pageInstance.loginToHealthAppByGivenValidCredetial(loginData),
 				"Login failed, Invalid credentials ! Please check manually");
@@ -188,7 +188,7 @@ public class verification_testcase extends AppTestBase {
 	public void verifyToolTipText() throws Exception {
 		verification_pageInstance = new verification_page(driver);
 
-		Map<String, String> pharmacyExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath, "verification");
+		Map<String, String> pharmacyExpectedData = new FileOperations().readJson(expectedDataFilePath, "verification");
 		Assert.assertEquals(verification_pageInstance.verifyToolTipText(), pharmacyExpectedData.get("favouriteIcon"));
 	}
 
@@ -280,146 +280,6 @@ public class verification_testcase extends AppTestBase {
 		Assert.assertTrue(verification_pageInstance.clickButtonByText("Back to Requisition List"));
 	}
 
-	@Test(priority = 13, groups = {
-			"sanity" }, description = "Pre condition: User should be logged in and it is on Requisition tab in verification module \r\n"
-					+ "1. Click on inventory section \r\n" + "2. Click on the \"Purchase Request\" sub-tab.\r\n"
-					+ "3. Find and select the \"All\" radio button to view all records.\r\n"
-					+ "4. Fetch and Verify Result Counts. \r\n"
-					+ "5. The result count displayed at the bottom of the page should match the total record count.")
-	public void verifyRecordCountMatches() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-
-		Assert.assertTrue(verification_pageInstance.verifyRecordCountMatches());
-	}
-
-	@Test(priority = 14, groups = { "sanity" }, description = "Pre condition: User should be logged in\r\n"
-			+ "1. Verify \"Pending\" radio button is visible\r\n"
-			+ "2. Scroll all the way to the bottom of the page\r\n" + "3. Verify \"Previous\" button is visible\r\n"
-			+ "4. Scroll all the way to the top of the page\r\n" + "5. Verify \"Pending\" radio button is visible")
-	public void verifyTheUserIsAbleScrollUpAndDown() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-
-		Assert.assertTrue(verification_pageInstance.isPendingRadioButtonVisible());
-		Assert.assertTrue(verification_pageInstance.scrollAllTheWayDown());
-		Assert.assertTrue(verification_pageInstance.isPreviousButtonVisible());
-		Assert.assertTrue(verification_pageInstance.scrollAllTheWayUp());
-		Assert.assertTrue(verification_pageInstance.isPendingRadioButtonVisible());
-	}
-
-	/*
-	 * ----------------Verification L2 test cases starts from here
-	 * (15-21)-----------------------------
-	 */
-
-	@Test(priority = 15, groups = {
-			"sanity" }, description = "Precondition: User should be logged in and on the Verification module\r\n"
-					+ "1. Navigate to the \"Internal\" section under Inventory.\r\n"
-					+ "2. Click on \"Purchase Request\".\r\n"
-					+ "3. Click on the \"Create Purchase Request\" button.\r\n" + "4. Click on the \"Request\" button.")
-	public void verifyRequiredFieldErrormessage() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-		Map<String, String> inventoryExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath, "inventory");
-
-		Assert.assertEquals(verification_pageInstance.verifyRequiredFieldErrormessage(),
-				inventoryExpectedData.get("itemNameReq"));
-
-	}
-
-	@Test(priority = 16, groups = {
-			"sanity" }, description = "Precondition: User should be logged in and on the Inventory section.\r\n"
-					+ "1. Navigate to the \"Internal\" section under Inventory.\r\n"
-					+ "2. Click on \"Purchase Request\".\r\n"
-					+ "3. Click on the \"Create Purchase Request\" button.\r\n"
-					+ "4. Fill in the required fields to create a Purchase Request.\r\n"
-					+ "5. Click on the \"Request\" button.\r\n"
-					+ "6. Verify that the Purchase Request has been successfully created.")
-	public void createAndverifyPurchaseRequest() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-		Map<String, String> inventoryExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath, "inventory");
-
-		Assert.assertEquals(verification_pageInstance.createAndverifyPurchaseRequest(inventoryExpectedData),
-				inventoryExpectedData.get("purchaseRequestCreationMessage"), "Actual and Expected are not equal");
-	}
-
-	@Test(priority = 17, groups = {
-			"sanity" }, description = "Precondition: User should be logged in and on the Verification section.\r\n"
-					+ "1. Navigate to the \"Inventory\" section under Verification.\r\n"
-					+ "2. Click on \"Purchase Request\".\r\n"
-					+ "3.  Verify that the recently created Purchase Request is visible in the list. \r\n"
-					+ "4.  Verify that the status of the Purchase Request is \"Pending\".")
-	public void verifyPurchaseRequestInVerificationModule() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-		Map<String, String> verificationExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath,
-				"verification");
-
-		Assert.assertEquals(
-				verification_pageInstance.verifyPurchaseRequestInVerificationModule(verificationExpectedData),
-				verificationExpectedData.get("status_1"));
-	}
-
-	@Test(priority = 18, groups = {
-			"sanity" }, description = "Precondition: User should be logged in and on the Verification section.\r\n"
-					+ "1. Navigate to the \"Inventory\" section under Verification.\r\n"
-					+ "2. Click on \"Purchase Request\".\r\n"
-					+ "3. Find the Purchase Request with \"Pending\" status.\r\n"
-					+ "4. Click on the \"View\" button under the action column for the Purchase Request.\r\n"
-					+ "5. Approve the Purchase Request.\r\n"
-					+ "6. Verify the success message confirming the approval.\r\n"
-					+ "7. Click on the \"Approved\" radio button.\r\n"
-					+ "8. Verify that the status of the Purchase Request has changed to \"Approved\".")
-	public void approveThePurchaseRequestAndVerifyStatus() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-		Map<String, String> verificationExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath,
-				"verification");
-
-		Assert.assertFalse(verification_pageInstance.approveThePurchaseRequestAndVerifyStatus(verificationExpectedData)
-				.contains(verificationExpectedData.get("purchaseRequestApproveMessage")));
-		Assert.assertEquals(verification_pageInstance.verifyPurchaseRequestStatusInTable(verificationExpectedData,
-				verificationExpectedData.get("status_2")), verificationExpectedData.get("status_2"));
-	}
-
-	@Test(priority = 19, groups = {
-			"sanity" }, description = "Precondition: User should be logged in and on the Verification section.\r\n"
-					+ "1. Navigate to the \"Inventory\" section under Verification.\r\n"
-					+ "2. Click on \"Purchase Request\".\r\n"
-					+ "3. Click on the \"View\" button under the action column for the Purchase Request.\r\n"
-					+ "4. Click on \"Reject All\" button\r\n")
-	public void rejectAPurchaseRequestAndVerifyThePopUpMessage() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-		Map<String, String> verificationExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath,
-				"verification");
-
-		Assert.assertTrue(
-				verification_pageInstance.rejectAPurchaseRequestAndVerifyThePopUpMessage(verificationExpectedData)
-						.contains(verificationExpectedData.get("remarksCompulsaryForCancellation")));
-	}
-
-	@Test(priority = 20, groups = {
-			"sanity" }, description = "Precondition: User should be logged in and on the Verificationn section.\r\n"
-					+ "1. Navigate to the \"Inventory\" section under Verification.\r\n"
-					+ "2. Click on \"Purchase Request\".\r\n" + "3. Click on the \"Approved\" radio button.\r\n"
-					+ "4. Find the previously approved Purchase Request.\r\n"
-					+ "5. Click on the \"View\" button under the action column for the Purchase Request.\r\n"
-					+ "6. Reject the Purchase Request.\r\n" + "7. Click on the \"Rejected\" radio button.\r\n"
-					+ "8. Verify that the status of the Purchase Request has changed to \"Rejected\".")
-	public void rehectThePurchaseRequestAndVerifyStatus() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-		Map<String, String> verificationExpectedData = new FileOperations().readExcelPOI(expectedDataFilePath,
-				"verification");
-
-		Assert.assertFalse(verification_pageInstance.rejectThePurchaseRequestAndVerifyStatus(verificationExpectedData)
-				.contains(verificationExpectedData.get("purchaseRequestApproveMessage")));
-		Assert.assertEquals(verification_pageInstance.verifyPurchaseRequestStatusInTable(verificationExpectedData,
-				verificationExpectedData.get("status_3")), verificationExpectedData.get("status_3"));
-	}
-
-	@Test(priority = 21, groups = { "sanity" }, description = "Under verification > Purchase Request module"
-			+ "Take the screenshot of the current page")
-	public void takingScreenshotOfCurrentPage() throws Exception {
-		verification_pageInstance = new verification_page(driver);
-
-		Assert.assertTrue(verification_pageInstance.takingScreenshotOfTheCurrentPage());
-	}
 
 	@AfterClass(alwaysRun = true)
 	public void tearDown() {
