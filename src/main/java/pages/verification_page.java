@@ -14,41 +14,42 @@ import org.openqa.selenium.support.ui.Select;
 
 public class verification_page extends StartupPage {
 
+
 	public By getPageBarFixedLocator(String navBarName) {
 		return By.xpath("  ");
 	}
-	
+
 	public By getSubNavTabLocator(String subNavName) {
-		return By.xpath(" ");
-	}
-	
-	public By getRadioButtonsLocator(String radioButtonName) {
 		return By.xpath("  ");
 	}
-	
-	public By favouriteOrStarIcon() {
-		return By.xpath("  ");
-	}
-	public By getOkButtonLocator() {
-		return By.xpath("  ");
-	}
-	public By searchBarId() {
-		return By.id("  ");
-	}
-	
+
 	public By getButtonLocatorsBytext(String buttonName) {
 		return By.xpath("  ");
 	}
-	
+
+	public By searchBarId() {
+		return By.id("   ");
+	}
+
+	public By getOkButtonLocator() {
+		return By.xpath(" ");
+	}
+
+	public By getRadioButtonsLocator(String radioButtonName) {
+		return By.xpath("  ");
+	}
+
 	public By getStarIconLocator() {
+		return By.xpath("  ");
+	}
+
+	public By favouriteOrStarIcon() {
 		return By.xpath("  ");
 	}
 
 	public verification_page(WebDriver driver) {
 		super(driver);
 	}
-	
-	
 
 	/**
 	 * @Test1.1 about this method loginTohealthAppByGivenValidCredetial()
@@ -225,66 +226,6 @@ public class verification_page extends StartupPage {
 		return false;
 	}
 
-	/**
-	 * @Test14.1 and @Test14.5 about this method isRadioButtonIsVisible()
-	 * 
-	 * @param : null
-	 * @description : This method verifies whether the "Pending" radio button is
-	 *              visible on the screen
-	 * @return : boolean - true if the "Pending" radio button is visible and false
-	 *         if not visible
-	 * @throws : Exception - if there is an issue locating or radio button
-	 * @author : YAKSHA
-	 */
-	public boolean isPendingRadioButtonVisible() throws Exception {
-		
-		return false;
-	}
-
-	/**
-	 * @Test14.2 about this method scrollAllTheWayDown()
-	 * 
-	 * @param : null
-	 * @description : This method vertically scrolls the screen to the bottom
-	 * @return : boolean - true if successfully scrolled down and false if not
-	 *         scrolled
-	 * @throws : Exception - if there is an issue while scrolling
-	 * @author : YAKSHA
-	 */
-	public boolean scrollAllTheWayDown() throws Exception {
-		
-		return false;
-	}
-
-	/**
-	 * @Test14.3 about this method isPreviousButtonVisible()
-	 * 
-	 * @param : null
-	 * @description : This method verifies whether the "Previous" button is visible
-	 *              on the screen
-	 * @return : boolean - true if the "Previous" button is visible and false if it
-	 *         is not visible
-	 * @throws : Exception - if there is an issue finding the button
-	 * @author : YAKSHA
-	 */
-	public boolean isPreviousButtonVisible() throws Exception {
-		
-		return false;
-	}
-
-	/**
-	 * @Test14.4 about this method scrollAllTheWayUp()
-	 * 
-	 * @param : null
-	 * @description : This method vertically scrolls the screen to the top
-	 * @return : boolean - true if successfully scrolled up and false if not
-	 *         scrolled
-	 * @throws : Exception - if there is an issue while scrolling
-	 * @author : YAKSHA
-	 */
-	public boolean scrollAllTheWayUp() throws Exception {
-		return false;
-	}
 
 	/**
 	 * @Test10.1 @Test10.3 @Test10.5 @Test10.7 @Test12.2 about this method
@@ -428,164 +369,5 @@ public class verification_page extends StartupPage {
 		return false;
 	}
 
-	/**
-	 * @Test13 about this method verifyRecordCountMatches()
-	 * 
-	 * @param : null
-	 * @description : This test case navigates to the "Verification" module, goes to
-	 *              "Inventory" -> "Purchase Request", selects "All" radio button,
-	 *              and verifies that the shown result count and the total record
-	 *              count at the bottom of the page are equal.
-	 * @return : boolean - true if the counts match, false otherwise
-	 * @throws : Exception - if there is an issue navigating, selecting radio
-	 *           buttons, or extracting counts
-	 * @author : YAKSHA
-	 */
-	public boolean verifyRecordCountMatches() throws Exception {
-		return false;
-	}
-
-	/**
-	 * @Test15 about this method verifyRequiredFieldErrormessage()
-	 * 
-	 * @param : null
-	 * @description : This method verifies the error message for a required field
-	 *              when creating a purchase request. It navigates to the
-	 *              "Inventory" section, selects "Internal", then "Purchase
-	 *              Request", and attempts to create a purchase request without
-	 *              filling the required item name field. The method highlights the
-	 *              required field error message and returns its text.
-	 * @return : String - the error message text for the required item name field
-	 * @throws : Exception - if there is an issue locating or clicking elements, or
-	 *           retrieving the error message text
-	 * @author : YAKSHA
-	 */
-	public String verifyRequiredFieldErrormessage() throws Exception {
-		return null;
-	}
-
-	/**
-	 * @Test16 about this method createAndVerifyPurchaseRequest()
-	 * 
-	 * @param inventoryExpectedData : A map containing expected data for inventory
-	 *                              fields such as vendor name, item name, and
-	 *                              remarks.
-	 * @description : This method navigates to the Inventory tab, scrolls to the
-	 *              Purchase Request section, and creates a new Purchase Request by
-	 *              filling in mandatory fields. It then verifies the creation
-	 *              success message.
-	 * @return : String - the success message text after creating the Purchase
-	 *         Request.
-	 * @throws : Exception - if there is an issue with locating elements, clicking
-	 *           buttons, or filling in fields.
-	 * @author : YAKSHA
-	 */
-	public String createAndverifyPurchaseRequest(Map<String, String> inventoryExpectedData) throws Exception {
-		return null;
-	}
-
-	/**
-	 * @Test17 about this method verifyPurchaseRequestInVerificationModule()
-	 * 
-	 * @param verificationExpectedData : A map containing expected data for
-	 *                                 verification fields such as vendor name and
-	 *                                 status.
-	 * @description : This method navigates to the Verification tab, scrolls to the
-	 *              Purchase Request section under Inventory, and verifies the
-	 *              status of a Purchase Request by checking its status text.
-	 * @return : String - the status text of the Purchase Request.
-	 * @throws : Exception - if there is an issue with locating elements, clicking
-	 *           buttons, or verifying the status.
-	 * @author : YAKSHA
-	 */
-	public String verifyPurchaseRequestInVerificationModule(Map<String, String> verificationExpectedData) {
-		return null;
-	}
-
-	/**
-	 * @Test18.1 about this method approveThePurchaseRequestAndVerifyStatus()
-	 * 
-	 * @param : verificationExpectedData - a map containing expected data for
-	 *          verification
-	 * @description : This method clicks the view button for a purchase request,
-	 *              approves it, and verifies the success message after approval.
-	 * @return : String - the success message text after approving the purchase
-	 *         request
-	 * @throws : Exception - if there is an issue locating or clicking elements, or
-	 *           verifying the message
-	 * @author : YAKSHA
-	 */
-	public String approveThePurchaseRequestAndVerifyStatus(Map<String, String> verificationExpectedData) {
-		return null;
-	}
-
-	/**
-	 * @Test19 about this method rejectAPurchaseRequestAndVerifyThePopUpMessage()
-	 * 
-	 * @param verificationExpectedData - a map containing expected data for
-	 *                                 verification
-	 * @description : This method clicks the view button for a purchase request in
-	 *              the approved section, attempts to reject it without entering
-	 *              remarks, and verifies the popup message indicating that remarks
-	 *              are compulsory for cancellation.
-	 * @return : String - the popup message text indicating remarks are compulsory
-	 *         for cancellation
-	 * @throws : Exception - if there is an issue locating or clicking elements, or
-	 *           verifying the popup message
-	 * @author : YAKSHA
-	 */
-	public String rejectAPurchaseRequestAndVerifyThePopUpMessage(Map<String, String> verificationExpectedData) {
-		return null;
-	}
-
-	/**
-	 * @Test20.1 about this method rejectThePurchaseRequestAndVerifyStatus()
-	 * 
-	 * @param : verificationExpectedData - a map containing expected data for
-	 *          verification
-	 * @description : This method clicks the view button for a purchase request in
-	 *              the approved section, rejects it, enters remarks, and verifies
-	 *              the success message after rejection.
-	 * @return : String - the success message text after rejecting the purchase
-	 *         request
-	 * @throws : Exception - if there is an issue locating or clicking elements,
-	 *           entering remarks, or verifying the message
-	 * @author : YAKSHA
-	 */
-	public String rejectThePurchaseRequestAndVerifyStatus(Map<String, String> verificationExpectedData) {
-		return null;
-	}
-
-	/**
-	 * @Test18.2 and @Test20.2 about this method
-	 * verifyPurchaseRequestStatusInTable()
-	 * 
-	 * @param : verificationExpectedData - a map containing expected data for
-	 *          verification
-	 * @param : status - the status to be verified (e.g., "approved", "pending",
-	 *          "rejected")
-	 * @description : This method clicks the radio button for the specified status,
-	 *              finds the purchase request with the given vendor name and
-	 *              status, and verifies its status in the table.
-	 * @return : String - the status of the purchase request from the table
-	 * @throws : Exception - if there is an issue locating or clicking elements, or
-	 *           verifying the status
-	 * @author : YAKSHA
-	 */
-	public String verifyPurchaseRequestStatusInTable(Map<String, String> verificationExpectedData, String status) {
-		return null;
-	}
-
-	/**
-	 * @Test21 about this method takingScreenshotOfTheCurrentPage()
-	 * @param : null
-	 * @description : Taking screenshot of the current page.
-	 * @return : Boolean
-	 * @author : YAKSHA
-	 */
-	public Boolean takingScreenshotOfTheCurrentPage() throws Exception {
-		
-		return false;
-	}
 
 }
